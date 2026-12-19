@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+		<title>Amazon Calculator</title>
+		
+  <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+  <script>eruda.init();</script>
+
+</head>
+<body>
+		<p>
+				AMAZON SHIPPING CALCULATOR 
+		</p>
+		<p>
+				Orders under $40 =  +$10 shipping<br><br>
+	
+				Orders over  $50 =  FREE shipping 
+		</p>
+		  
+		<input placeholder="cost of your order" class="js-cost-input" onkeydown = "
+				      onKeydown(event);
+				">
+ 
+		<button onclick="
+				    calculateTotal();
+					">
+				CALCULATE
+		</button>
+		<p class = "js-cost"></p>
+		<script>
+		   // here the event obkect has been used as a parameter and variable 
+		     function onKeydown(event)  {
+		     		  if (event.key === 'Enter') { calculateTotal();}
+		     }
+		
+		
+		
+		
+     		function calculateTotal() {
+				      const inputElement = document.querySelector('.js-cost-input');
+     				 //console.log(inputElement.value);
+     				 /*This should be forced to be a number because the value in the inputbis always a string*/  
+     				   let cost = Number( inputElement.value);
+     				   
+     				
+     				   if (cost < 40){
+     				   		   cost = cost + 10	;
+     				   		   console.log(cost);
+     				   		
+     				      }
+     				   		// cost ahould be shown after adding the shipping price 
+     				   		document.querySelector('.js-cost')
+     				           .innerHTML = `Total cost: $ ${cost}`;
+     				   console.log(cost);
+     				  // console.log(typeof cost);
+     				
+                                		}
+		    
+		
+		</script>
+</body>
+</html>
